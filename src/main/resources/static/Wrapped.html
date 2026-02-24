@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonify</title>
+
+    <link rel="stylesheet" href = "/css/wrapped.css">
+</head>
+<body>
+
+<div class="sidenav">
+    <div class="menu-content">
+        <div class="nav-header">
+            <img id = "avatar-user" src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt = "Profile" class = "profile-pic">
+            <span id="nume-user" class="name-item">Guest</span>
+        </div>
+
+        <a href="http://localhost:8080/profile.html" class="nav-item">Profile</a>
+        <a href="http://localhost:8080/main.html" class="nav-item">My Library</a>
+
+        <div class="nav-section">
+            <ul><a href="http://localhost:8080/playlists.html" class="nav-sec-item">Playlists</a></ul>
+            <ul><a href="http://localhost:8080/songs.html" class="nav-sec-item">Songs</a></ul>
+            <ul><a href="http://localhost:8080/artists.html" class="nav-sec-item">Artists</a></ul>
+            <ul><a href="http://localhost:8080/albums.html" class="nav-sec-item">Albums</a></ul>
+        </div>
+
+        <a href="http://localhost:8080/wrapped.html" class="nav-item">Wrapped</a>
+
+        <div class="nav-footer">
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="main-content">
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2>Most listened</h2>
+                    <img src="/assets/listened.jpg" alt="Avatar" style="width:300px;height:300px;">
+                </div>
+                <div class="flip-card-back">
+                    <h2>Playlist</h2>
+                    <p class = "playlistName" id = "mostPlaylistName">Playlist</p>
+                    <p id="error-mostPlaylist" class="error-message"></p>
+                    <br>
+
+
+                    <h2>Songs</h2>
+                    <p class = "songsName" id = "mostSongName">Songs</p>
+                    <p id="error-mostSongs" class="error-message"></p>
+                    <br>
+
+                    <h2>Artists</h2>
+                    <p class = "artistsName" id = "mostArtistName">Artists</p>
+                    <p id="error-mostArtist" class="error-message"></p>
+                    <br>
+
+                    <h2>Albums</h2>
+                    <p class = "albumsName" id = "mostAlbumName">Albums</p>
+                    <p id="error-mostAlbum" class="error-message"></p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2>Longest Playlist</h2>
+                    <img src="/assets/longest.jpg" alt="Icon" style="width:200px;height:200px; margin-top: 40px;">
+                </div>
+
+                <div class="flip-card-back">
+                    <h2>Playlist</h2>
+                    <p class="playlistName" id="longestName">Loading...</p>
+                    <br>
+
+                    <h2>Duration</h2>
+                    <p class="playlistDurata" id="longestDurata">...</p>
+
+                    <p id="error-longest" class="error-message"></p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h2>Favorites</h2>
+                    <img src="/assets/favorite.jpg" alt="Avatar" style="width:300px;height:300px;">
+                </div>
+                <div class="flip-card-back">
+                    <h2>Song</h2>
+                    <p class = "songName" id = "mostCommonSong">-</p>
+                    <p id="error-commonSong" class="error-message"></p>
+                    <br>
+
+                    <h2>Artist</h2>
+                    <p class = "artistName" id = "mostCommonArtist">Artist</p>
+                    <p id="error-commonArtist" class="error-message"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src = "/js/wrapped.js"></script>
+
+</body>
+</html>

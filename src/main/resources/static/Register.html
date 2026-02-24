@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonify - Register</title>
+
+    <link rel="stylesheet" href = "/css/register.css">
+</head>
+<body>
+
+<div class="register-container">
+
+    <div id="vinyl">
+        <div id="print"></div>
+    </div>
+
+    <div class="content-wrapper">
+        <h2 style="text-align: center;">Creeaza un cont</h2>
+
+        <form id="registerForm">
+            <div class = "input-group">
+                <label for="nume">Nume</label>
+                <input type="text" id="nume" placeholder="Popescu">
+                <small id="error-nume" class="error-message"></small>
+            </div>
+
+            <div class = "input-group">
+                <label for="prenume">Prenume</label>
+                <input type="text" id="prenume" placeholder="Andrei">
+                <small id="error-prenume" class="error-message"></small>
+            </div>
+
+            <div class = "input-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" placeholder="email@exemplu.com">
+                <small id="error-email" class="error-message"></small>
+            </div>
+
+            <div class = "input-group">
+                <label for="parola">Parola</label>
+                <input type="password" id="parola" placeholder="Parola">
+                <small id="error-parola" class="error-message"></small>
+            </div>
+
+            <input type="submit" value="Inregistreaza-te">
+
+            <div class = "footer">
+                <a href="http://localhost:8080/login.html">Intra in cont!</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script src = "/js/register.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+:root {
+    --primary: #000000;
+    --secondary: #FFFFFF;
+    --accent: #b04a6f;
+    --error: #d9534f;
+    --background: #e8d1d9;
+    --shadow: 8px 8px 0px var(--primary);
+    --card-width: 350px;
+    --card-height: 500px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace;
+}
+
+body {
+    background-color: var(--background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidenav {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    bottom: 20px;
+    width: 300px;
+
+    background-color: var(--accent);
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+
+    z-index: 100;
+
+    box-shadow: 6px 6px 0px var(--primary);
+}
+
+.sidenav::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: -6px;
+    bottom: -6px;
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+    z-index: -1;
+}
+
+.menu-content {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.nav-header {
+    display : flex;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary);
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--secondary);
+}
+
+.nav-item {
+    padding: 10px 0;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary);
+    display: block;
+    transition: transform 0.2s;
+    margin-left: 10px;
+}
+
+.nav-sec-item {
+    padding: 10px 0;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--primary);
+    display: block;
+    transition: transform 0.2s;
+    margin-left: 10px;
+}
+
+.nav-item:hover {
+    color: var(--secondary);
+    transform: translateX(5px);
+}
+
+.nav-section {
+    /*margin-top: 20px;*/
+    margin-left: 20px;
+}
+
+.nav-section p {
+    font-size: 0.8em;
+    opacity: 0.7;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.nav-section ul {
+    list-style: none;
+}
+
+.nav-section a {
+    text-decoration: none;
+    font-size: 18px;
+    color: var(--primary);
+    padding: 5px 0;
+    display: block;
+}
+
+.nav-section a:hover {
+    color: var(--secondary);
+    transform: translateX(5px);
+}
+
+.nav-footer {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary);
+    color: var(--secondary);
+    border: none;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: var(--error);
+    box-shadow: 2px 2px 0px white;
+}
+
+
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    object-fit: cover;
+    background-color: var(--secondary);
+}
+
+.name-item {
+    padding: 10px 0;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--secondary);
+    display: block;
+    margin-left: 10px;
+}
+
+@media screen and (max-height: 450px) {
+    .sidenav {padding-top: 15px;}
+    .sidenav a {font-size: 18px;}
+}
+
+
+.main {
+    margin-left: 340px;
+    padding: 40px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    padding-bottom: 40px;
+}
+
+
+.flip-card {
+    background-color: transparent;
+    width: var(--card-width);
+    height: var(--card-height);
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+}
+
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+    box-shadow: -8px 8px 0px var(--accent);
+}
+
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+
+    border: 3px solid var(--primary);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+}
+
+
+.flip-card-front {
+    background-color: var(--secondary);
+    color: var(--primary);
+    z-index: 2;
+}
+
+.flip-card-front h2 {
+    font-size: 28px;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 15px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.flip-card-front img {
+    width: 220px !important;
+    height: 220px !important;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+
+.flip-card-back {
+    background-color: var(--accent);
+    color: var(--secondary);
+    transform: rotateY(180deg);
+    z-index: 1;
+    padding: 30px;
+
+    justify-content: flex-start;
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.flip-card-back::-webkit-scrollbar {
+    display: none;
+}
+
+.flip-card-back h2 {
+    font-size: 20px;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 2px;
+    margin-bottom: 5px;
+    width: 100%;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.flip-card-back p {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    word-break: break-word;
+}
+
+
+@media screen and (max-width: 768px) {
+    .main { margin-left: 80px; }
+    .sidenav { width: 80px; }
+    .sidenav .nav-header span, .sidenav a, .sidenav .nav-section { display: none; }
+
+    :root {
+        --card-width: 300px;
+        --card-height: 450px;
+    }
+}
+
+
+.error-message{
+    color: #fff;
+    font-weight: bold;
+    margin-top: 20px;
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonify</title>
+</head>
+<body>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Utilizator</title>
+
+    <link rel="stylesheet" href = "/css/playlists.css">
+</head>
+<body>
+
+<div class="sidenav">
+    <div class="menu-content">
+        <div class="nav-header">
+            <img id = "avatar-user" src = "" alt = "Profile" class = "profile-pic">
+            <span id="nume-user" class="name-item">Guest</span>
+        </div>
+
+        <a href="http://localhost:8080/profile.html" class="nav-item">Profile</a>
+        <a href="http://localhost:8080/main.html" class="nav-item">My Library</a>
+
+        <div class="nav-section">
+            <ul><a href="http://localhost:8080/playlists.html" class="nav-sec-item">Playlists</a></ul>
+            <ul><a href="http://localhost:8080/songs.html" class="nav-sec-item">Songs</a></ul>
+            <ul><a href="http://localhost:8080/artists.html" class="nav-sec-item">Artists</a></ul>
+            <ul><a href="http://localhost:8080/albums.html" class="nav-sec-item">Albums</a></ul>
+        </div>
+
+        <a href="http://localhost:8080/wrapped.html" class="nav-item">Wrapped</a>
+
+        <div class="nav-footer">
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="playlists-container">
+        <div class="content-wrapper">
+
+            <div class="page-header">
+                <h2 style="text-align: center;">Playlists Library</h2>
+            </div>
+
+            <div class="sort-search">
+                <div class="dropdown">
+                    <button class="dropbtn">Sort by Name</button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="sortPlaylists('asc')">A-Z</a>
+                        <a href="#" onclick="sortPlaylists('desc')">Z-A</a>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for a playlist..." onkeyup="searchPlaylists()">
+                </div>
+            </div>
+
+            <br>
+
+            <div id="playlists-grid" class="playlists-grid">
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="addPlaylistsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+
+        <h2>Add New Playlist</h2>
+        <br>
+        <form id="addPlaylistsForm">
+            <div class="input-group">
+                <label for="newPlaylistsName">Playlist Name</label>
+                <input type="text" id="newPlaylistsName" placeholder="Ex: Sunlight">
+                <small id="error-playlistNume" class="error-message"></small>
+            </div>
+
+            <div class="input-group">
+                <label for="newPlaylistsDescription">Descriere (Optional)</label>
+                <input type="text" id="newPlaylistsDescription" placeholder="Ex: Happy songs">
+                <small id="error-playlistDescriere" class="error-message"></small>
+            </div>
+
+            <input type="submit" value="Add Playlist">
+        </form>
+    </div>
+</div>
+
+
+<div id="viewPlaylistsModal" class="modal">
+    <div class="modal-content scrollable-modal">
+
+        <div class="modal-header">
+            <span class="close-btn" onclick="closeModalView()">&times;</span>
+            <h2 id="viewPlaylistsName">Playlist Name</h2>
+        </div>
+
+        <div class="modal-body">
+            <h3>Songs</h3>
+            <ul id="viewPlaylistsSongsList" class="details-list">
+                <li>Se încarcă...</li>
+            </ul>
+        </div>
+
+        <div class="modal-footer">
+            <input type="button" class="btn-add-song" value="Add Song" onclick="addSongToPlaylist()">
+        </div>
+
+    </div>
+</div>
+
+
+<div id="modifyPlaylistsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModalModify()">&times;</span>
+
+        <h2 id="modifyPlaylistsName">Playlist Name</h2>
+        <br>
+        <form id="modifyPlaylistsForm">
+            <div class="input-group">
+                <label for="oldPlaylistsName">Nume</label>
+                <input type="text" id="oldPlaylistsName">
+                <small id="errorModif-playlistNume" class="error-message"></small>
+            </div>
+
+            <div class="input-group">
+                <label for="oldPlaylistsDescription">Descriere</label>
+                <input type="text" id="oldPlaylistsDescription">
+                <small id="errorModif-playlistDescriere" class="error-message"></small>
+            </div>
+
+            <input type="submit" value="Modify Playlist">
+        </form>
+    </div>
+</div>
+
+
+<div id="deletePlaylistsModal" class="modal">
+    <div class="modal-content delete-modal-content">
+        <span class="close-btn" onclick="closeDeleteModal()">&times;</span>
+
+        <h2>Confirmare Stergere</h2>
+        <p class="warning-text">Aceasta actiune va sterge ireversibil playlistul!</p>
+
+        <div class="details-container">
+            <h3 id="deletePlaylistsName" style="color: #333;">Nume Playlist</h3>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeDeleteModal()">Anuleaza</button>
+            <button class="btn-confirm-delete" onclick="confirmDeleteAction()">Da, Sterge</button>
+        </div>
+    </div>
+</div>
+
+
+<div id="addSongsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeSongsModal()">&times;</span>
+
+        <h2>Add Song</h2>
+        <br>
+        <form id="addSongsForm">
+            <div class="input-group">
+                <label for="newSongsName">Song Name</label>
+                <input type="text" id="newSongsName" placeholder="Ex: Sunlight">
+                <small id="error-melodieNume" class="error-message"></small>
+            </div>
+
+            <input type="submit" value="Add Song">
+        </form>
+    </div>
+</div>
+
+
+<script src = "/js/playlists.js"></script>
+
+</body>
+</html>

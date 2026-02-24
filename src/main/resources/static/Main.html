@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonify</title>
+
+    <link rel="stylesheet" href = "/css/main.css">
+</head>
+<body>
+
+<div class="sidenav">
+    <div class="menu-content">
+        <div class="nav-header">
+            <img id = "avatar-user" src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt = "Profile" class = "profile-pic">
+            <span id="nume-user" class="name-item">Guest</span>
+        </div>
+
+        <a href="http://localhost:8080/profile.html" class="nav-item">Profile</a>
+        <a href="http://localhost:8080/main.html" class="nav-item">My Library</a>
+
+        <div class="nav-section">
+            <ul><a href="http://localhost:8080/playlists.html" class="nav-sec-item">Playlists</a></ul>
+            <ul><a href="http://localhost:8080/songs.html" class="nav-sec-item">Songs</a></ul>
+            <ul><a href="http://localhost:8080/artists.html" class="nav-sec-item">Artists</a></ul>
+            <ul><a href="http://localhost:8080/albums.html" class="nav-sec-item">Albums</a></ul>
+        </div>
+
+        <a href="http://localhost:8080/wrapped.html" class="nav-item">Wrapped</a>
+
+        <div class="nav-footer">
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="main-content">
+        <div class="card" onclick="window.location.href='playlists.html'">
+            <h2>Playlists</h2>
+            <img src="/assets/playlist.jpg" alt="Playlist">
+        </div>
+
+        <div class="card" onclick="window.location.href='songs.html'">
+            <h2>Songs</h2>
+            <img src="/assets/song.jpg" alt="Songs">
+        </div>
+
+        <div class="card" onclick="window.location.href='artists.html'">
+            <h2>Artists</h2>
+            <img src="/assets/artist.jpg" alt="Artists">
+        </div>
+
+        <div class="card" onclick="window.location.href='albums.html'">
+            <h2>Albums</h2>
+            <img src="/assets/album.jpg" alt="Albums">
+        </div>
+    </div>
+</div>
+
+<script src = "/js/main.js"></script>
+
+</body>
+</html>

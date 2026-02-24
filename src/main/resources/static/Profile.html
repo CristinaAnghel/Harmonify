@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harmonify - Profil</title>
+
+    <link rel="stylesheet" href = "/css/profile.css">
+</head>
+<body>
+
+<div class="sidenav">
+    <div class="menu-content">
+        <div class="nav-header">
+            <img id = "avatar-user" src = "" alt = "Profile" class = "profile-pic">
+            <span id="nume-user" class="name-item">Guest</span>
+        </div>
+
+        <a href="http://localhost:8080/profile.html" class="nav-item">Profile</a>
+        <a href="http://localhost:8080/main.html" class="nav-item">My Library</a>
+
+        <div class="nav-section">
+            <ul><a href="http://localhost:8080/playlists.html" class="nav-sec-item">Playlists</a></ul>
+            <ul><a href="http://localhost:8080/songs.html" class="nav-sec-item">Songs</a></ul>
+            <ul><a href="http://localhost:8080/artists.html" class="nav-sec-item">Artists</a></ul>
+            <ul><a href="http://localhost:8080/albums.html" class="nav-sec-item">Albums</a></ul>
+        </div>
+
+        <a href="http://localhost:8080/wrapped.html" class="nav-item">Wrapped</a>
+
+        <div class="nav-footer">
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="profile-container">
+
+        <div class="content-wrapper">
+            <h2 style="text-align: center;">Profile</h2>
+
+            <form id="profileForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="username">
+                </div>
+
+                <div class="input-group">
+                    <label for="avatar">Avatar</label>
+                    <input type="text" id="avatar" placeholder="url">
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" placeholder="email@exemplu.com" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label for="nume">Nume</label>
+                    <input type="text" id="nume" placeholder="email@exemplu.com" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label for="prenume">Prenume</label>
+                    <input type="text" id="prenume" placeholder="email@exemplu.com" readonly>
+                </div>
+
+                <input type="submit" value="Change">
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src = "/js/profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+:root {
+    --primary: #000000;
+    --secondary: #FFFFFF;
+    --accent: #b04a6f;
+    --error: #d9534f;
+    --background: #e8d1d9;
+    --shadow: 8px 8px 0px var(--primary);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace;
+}
+
+body {
+    background-color: var(--background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: auto;
+}
+
+
+.register-container {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+
+.content-wrapper {
+    background-color: var(--secondary);
+    border: 1px solid var(--primary);
+    padding: 40px 30px;
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+
+.content-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: -6px;
+    bottom: -6px;
+    border: 1px solid var(--primary);
+    z-index: -1;
+    border-radius: 12px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h2 {
+    color: var(--accent);
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: bolder;
+    text-align: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--primary);
+    background-color: var(--secondary);
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+input:focus {
+    box-shadow: 4px 4px 0px var(--primary);
+}
+
+.error-message {
+    display: block;
+    color: var(--error);
+    font-size: 0.9em;
+    min-height: 15px;
+    font-weight: bold;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent);
+    color: var(--secondary);
+    border: 2px solid var(--primary);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+    border-radius: 2px;
+}
+
+input[type="submit"]:hover {
+    box-shadow: 4px 4px 0px var(--primary);
+    transform: translate(-2px, -2px);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--primary);
+}
+
+.footer a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+
+#vinyl {
+    position: absolute;
+    top: 12%;
+    left: 140px;
+    width: 140%;
+    aspect-ratio: 1/1;
+    z-index: 1;
+
+    background-image: url("../assets/vinyl-record-isolated.jpg");
+
+    background-size: cover;
+    border-radius: 50%;
+
+    animation:
+            spinThat 5s linear infinite,
+            getOut 1.5s ease-out 0.5s forwards;
+}
+
+
+#print {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 75%;
+    width: 75%;
+
+    background-size: cover;
+    border-radius: 50%;
+    border: 2px solid #333;
+}
+
+@keyframes getOut {
+    0% {
+        left: 10px;
+    }
+    100% {
+        left: 30%;
+    }
+}
+
+@keyframes spinThat {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
